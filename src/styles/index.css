@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --bg: 9 9 11; --panel: 18 18 22; --ink: 244 244 245; --mute: 154 154 166; }
+:root.light { --bg: 248 248 250; --panel: 255 255 255; --ink: 24 24 27; --mute: 90 90 102; }
+body { @apply bg-bg text-ink antialiased; font-family: Inter, system-ui, sans-serif; }
+
+@layer components {
+  .panel { @apply rounded-2xl border border-ink/10 bg-panel/80 p-5 backdrop-blur; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-violet px-4 py-2 text-sm font-medium text-black transition hover:brightness-110 hover:shadow-[0_0_24px_rgba(155,124,255,.35)] disabled:opacity-40; }
+  .btn2 { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-ink/15 px-3 py-2 text-sm transition hover:border-violet; }
+  .input { @apply w-full rounded-lg border border-ink/15 bg-bg px-3 py-2 text-sm outline-none focus:border-violet; }
+  .chip { @apply rounded-full border border-ink/15 px-2.5 py-0.5 text-xs text-mute; }
+}
+
+@media print {
+  :root, :root.light { --bg: 255 255 255; --panel: 255 255 255; --ink: 0 0 0; --mute: 60 60 60; }
+  aside, header, .no-print { display: none !important; }
+  .panel { break-inside: avoid; }
+}
