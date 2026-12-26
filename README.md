@@ -1,34 +1,95 @@
-# Pattern of Failure
-> Your failures are data. Learn to read them.
+# 🔍 Pattern of Failure
 
-A React app that records attempts, detects recurring failure patterns with a transparent rule-based engine, and turns them into improvement experiments.
+## Project Information
 
-## Features
-- Multi-step recording with drafts; searchable journal
-- Dashboard and reports built from your own data
-- Rule-based pattern detection with visible evidence and confidence
-- 5 Whys cause tree, improvement experiments
-- CSV, JSON and print-to-PDF export
-- Data stays in your browser (localStorage)
+**Developed by:** Keerthana Asok  
+**Register Number:** 26BCE0971
 
-## Run on Windows 11 with VS Code
-1. Install Node.js LTS and VS Code.
-2. Open this folder in VS Code, then open Terminal → New Terminal.
+## 1. Project Overview
+
+Pattern of Failure is a web application designed to help users understand their failures and identify recurring patterns. Users can record unsuccessful attempts, analyse repeated problems, investigate possible root causes, and create experiments to measure improvements.
+
+**Target Audience:** Students, individuals and anyone interested in understanding their mistakes and improving their performance through data-driven reflection.
+
+**Live Website:** https://keerthanaasokb.github.io/pattern-of-failure/#/
+
+## 2. Design
+
+The website features a modern, futuristic interface with a dark theme, violet accents, interactive visualisations and a clean dashboard layout. Its design focuses on making failure tracking, pattern identification and progress monitoring simple and intuitive.
+
+## 3. Features and Functionality
+
+- **Dashboard:** Displays an overview of attempts, successful outcomes, failures, recurring patterns and improvement scores.
+- **Failure Journal:** Record, edit, delete, search and filter failure entries.
+- **Pattern Analysis:** Identifies recurring failure patterns using recorded data and displays supporting evidence.
+- **Root Cause Explorer:** Investigates underlying causes using the Five Whys technique.
+- **Improvement Lab:** Create measurable experiments, add milestones and track progress over time.
+- **Reports and Analytics:** Visualise monthly trends, failure categories, project-wise statistics and recurring patterns.
+- **Data Export:** Export personal data in JSON format and generate downloadable reports.
+- **Settings:** Customise preferences, manage demo data and control application settings.
+
+## 4. Technology Stack
+
+- **React.js:** Building reusable UI components and managing the application interface.
+- **JavaScript:** Implementing application logic, pattern detection and interactive functionality.
+- **HTML5:** Structuring the application.
+- **CSS3:** Styling and designing the interface.
+- **Tailwind CSS:** Utility-based styling.
+- **React Router:** Managing navigation between application pages.
+- **Recharts:** Creating interactive charts and data visualisations.
+- **Framer Motion:** Adding animations and transitions.
+- **Lucide React:** Providing interface icons.
+- **LocalStorage:** Storing application records and preferences in the browser.
+- **Vite:** Development server and production build tool.
+
+## 5. Data Management
+
+The application uses browser LocalStorage to maintain records, investigations, experiments and user preferences. It also supports exporting personal data in JSON format.
+
+Pattern identification is based on recorded entries and keyword-based analysis. The application presents possible causes and recommendations to help users investigate recurring issues.
+
+## 6. Setup Instructions
+
+**Prerequisites:** Node.js and npm.
+
+1. Clone the repository:
+
 ```bash
-npm.cmd install
-npm.cmd test
-npm.cmd run dev
+git clone https://github.com/keerthanaasokb/pattern-of-failure.git
 ```
-3. Open the address shown in the terminal.
 
-## How detection works
-A failed attempt matches a theme if you selected a related category (user-reported) or its text contains a related phrase (inferred).
-- 2 matches: low-confidence observation
-- 3 or more: recurring (medium confidence)
-- 5 or more across 2+ projects: high confidence
+2. Navigate to the project directory:
 
-Matching is keyword-based. It does not understand negation or context, and it is not a diagnosis or proof of cause.
+```bash
+cd pattern-of-failure
+```
 
-## Improvement score
-50 + (success rate of the newer half of attempts − success rate of the older half) / 2. Needs at least 6 attempts.
+3. Install the required dependencies:
 
+```bash
+npm install
+```
+
+4. Start the development server:
+
+```bash
+npm run dev
+```
+
+5. Open the local URL displayed in the terminal to access the application.
+
+### Run Tests
+
+```bash
+npm test
+```
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+## 7. Deployment
+
+The application is deployed using **GitHub Pages** with an automated GitHub Actions workflow.
